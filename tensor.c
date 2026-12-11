@@ -207,3 +207,26 @@ tensor_t blocked_transpose(tensor_t* tensor, uint64_t block_size){
 }
 
 
+tensor_t mulitply_tensor(tensor_t* tensor1, tensor_t* tensor2){
+
+    // Test if multiplication is possible
+    if(tensor1 -> col != tensor2 -> row){
+        return empty_tensor();
+    }
+    // row * num col + col
+    tensor_t answer = create_tensor(tensor1 -> row, tensor2 -> col);
+
+    for(uint64_t i = 0; i < tensor1 -> row; i++){
+        for(uint64_t k = 0; k < tensor1 -> col; k++){
+            float A = get_value(tensor1, i, k);
+            for(uint64_t j = 0; j < tensor2 -> col; j++){
+                answer -> matrix [i * answer.col + j] += A * tensor2.get_value(tensor2, k, j);
+            }
+        }
+    }
+
+    return answer;
+}
+
+
+
